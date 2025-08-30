@@ -12,7 +12,8 @@ export default function Home() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="text-4xl md:text-6xl font-extrabold tracking-tight"
+          // FIX: typography responsive
+          className="text-3xl sm:text-4xl md:text-6xl font-extrabold tracking-tight"
         >
           {home.headline}
         </motion.h1>
@@ -21,7 +22,7 @@ export default function Home() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="mt-4 text-gray-600 max-w-2xl mx-auto"
+          className="mt-4 text-gray-600 max-w-2xl mx-auto text-base sm:text-lg"
         >
           {home.subtext}
         </motion.p>
@@ -30,7 +31,7 @@ export default function Home() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-8 flex items-center justify-center gap-3"
+          className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3"
         >
           <a
             href="/projects"

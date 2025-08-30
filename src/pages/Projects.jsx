@@ -28,7 +28,8 @@ export default function Projects() {
   return (
     <div className="mx-auto max-w-5xl px-6 py-10">
       <h2 className="text-3xl font-bold mb-6">Projects</h2>
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+
         {projects.map((p, i) => (
           <ProjectCard key={i} p={p} />
         ))}

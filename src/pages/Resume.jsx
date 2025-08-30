@@ -5,11 +5,13 @@ export default function Resume() {
       <p className="text-gray-600 dark:text-gray-300 mb-6">
         Download a copy of my latest resume below.
       </p>
-      <div className="flex gap-3">
+
+      {/* FIX: stack on mobile, row on bigger screens */}
+      <div className="flex flex-col sm:flex-row gap-3">
         <a
           href="/resume.pdf"
           download
-          className="rounded-xl px-4 py-2 bg-gray-900 text-white hover:opacity-90"
+          className="rounded-xl px-4 py-2 bg-gray-900 text-white hover:opacity-90 text-center"
         >
           Download PDF
         </a>
@@ -17,7 +19,7 @@ export default function Resume() {
           href="/resume.pdf"
           target="_blank"
           rel="noreferrer"
-          className="rounded-xl px-4 py-2 border border-gray-300 dark:border-white/20 hover:bg-black/5 dark:hover:bg-white/10"
+          className="rounded-xl px-4 py-2 border border-gray-300 dark:border-white/20 hover:bg-black/5 dark:hover:bg-white/10 text-center"
         >
           View in Browser
         </a>

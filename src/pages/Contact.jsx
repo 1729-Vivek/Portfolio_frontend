@@ -4,7 +4,7 @@ import { Mail, Linkedin, Github, Copy, Check } from "lucide-react";
 import { contact } from "../data";
 
 export default function Contact() {
-  const [c, setC] = useState(contact);
+  const [c] = useState(contact);
   const [copied, setCopied] = useState({ email: false, linkedin: false, github: false });
   const timersRef = useRef({ email: null, linkedin: null, github: null });
 
@@ -33,39 +33,63 @@ export default function Contact() {
     <div className="mx-auto max-w-md px-6 py-10">
       <h2 className="text-3xl font-bold mb-6 text-center">Contact</h2>
       <div className="space-y-4">
+
+        {/* Email */}
         {c.email && (
-          <div className="flex items-center justify-between">
-            <a href={`mailto:${c.email}`} className="flex items-center gap-2 text-blue-600 hover:underline">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-2">
+            <a
+              href={`mailto:${c.email}`}
+              className="flex items-center gap-2 text-blue-600 hover:underline break-all"
+            >
               <Mail size={18} /> {c.email}
             </a>
-            <button onClick={() => copyToClipboard(c.email, "email", "Email copied!")}
-              className="ml-2 p-1 rounded hover:bg-black/5 dark:hover:bg-white/10">
+            <button
+              onClick={() => copyToClipboard(c.email, "email", "Email copied!")}
+              className="p-1 rounded hover:bg-black/5 dark:hover:bg-white/10"
+              aria-label="Copy Email"
+            >
               {copied.email ? <Check size={16} /> : <Copy size={16} />}
             </button>
           </div>
         )}
 
+        {/* LinkedIn */}
         {c.linkedin && (
-          <div className="flex items-center justify-between">
-            <a href={c.linkedin} target="_blank" rel="noreferrer"
-              className="flex items-center gap-2 text-blue-600 hover:underline">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-2">
+            <a
+              href={c.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-2 text-blue-600 hover:underline break-all"
+            >
               <Linkedin size={18} /> LinkedIn Profile
             </a>
-            <button onClick={() => copyToClipboard(c.linkedin, "linkedin", "LinkedIn URL copied!")}
-              className="ml-2 p-1 rounded hover:bg-black/5 dark:hover:bg-white/10">
+            <button
+              onClick={() => copyToClipboard(c.linkedin, "linkedin", "LinkedIn URL copied!")}
+              className="p-1 rounded hover:bg-black/5 dark:hover:bg-white/10"
+              aria-label="Copy LinkedIn"
+            >
               {copied.linkedin ? <Check size={16} /> : <Copy size={16} />}
             </button>
           </div>
         )}
 
+        {/* GitHub */}
         {c.github && (
-          <div className="flex items-center justify-between">
-            <a href={c.github} target="_blank" rel="noreferrer"
-              className="flex items-center gap-2 text-blue-600 hover:underline">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-2">
+            <a
+              href={c.github}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-2 text-blue-600 hover:underline break-all"
+            >
               <Github size={18} /> GitHub Profile
             </a>
-            <button onClick={() => copyToClipboard(c.github, "github", "GitHub URL copied!")}
-              className="ml-2 p-1 rounded hover:bg-black/5 dark:hover:bg-white/10">
+            <button
+              onClick={() => copyToClipboard(c.github, "github", "GitHub URL copied!")}
+              className="p-1 rounded hover:bg-black/5 dark:hover:bg-white/10"
+              aria-label="Copy GitHub"
+            >
               {copied.github ? <Check size={16} /> : <Copy size={16} />}
             </button>
           </div>
